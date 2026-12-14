@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aaryan Siddiqi | Pitches &amp; Trade Ideas</title>
+  <meta name="claude:search" content="A dark, 3D portfolio website for a finance student, showing trade pitches made to student hedge funds. Visitors scroll through a WebGL market surface, a 3D bar chart of the French–German bond spread with the trade levels, and a spinning planetary gearbox for an equity pitch. Like an interactive pitch deck or a personal trading-desk site." />
+  <meta name="description" content="Aaryan Siddiqi, Mathematics &amp; Economics at LSE. Macro, equity and credit pitches for student hedge funds: OAT–Bund spread (MBP Capital), RENK Group (BIG Capital) and more." />
+  <meta name="theme-color" content="#060708" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060708'/><path d='M12 44 L24 30 L33 37 L52 18' stroke='%23ff5a1f' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- One fixed WebGL canvas sits behind the whole page; the scene changes as you scroll. -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="mono loader-label">LOADING MARKET DATA</span>
+      <span class="mono loader-count" id="loaderCount">000</span>
+    </div>
+  </div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <a href="#hero" class="brand mono"><span class="brand-dot"></span>A.SIDDIQI</a>
+    <nav class="nav mono" aria-label="Sections">
+      <a href="#oat" data-nav="oat"><span class="n">01 </span>MBP</a>
+      <a href="#renk" data-nav="renk"><span class="n">02 </span>BIG</a>
+      <a href="#more" data-nav="more"><span class="n">03 </span>MORE</a>
+      <a href="#contact" data-nav="contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- Ticker tape -->
+  <div class="ticker mono" aria-hidden="true">
+    <div class="ticker-track">
+      <span>OAT–BUND 10Y <b>131.8bp</b> <i class="dn">▼ 42 FROM PEAK</i></span>
+      <span>ENTRY <b>~132</b> · TP <b>116 / 106</b> · STOP <b>142</b></span>
+      <span>R3NK GY · BASE <b>€47</b> · BEAR <b>€23</b> · SPOT <b>~€34</b></span>
+      <span>VMS INCREMENTAL MARGIN <b>~34%</b> <i class="up">▲ vs 20% AVG</i></span>
+      <span>RHM 3.375% 2031 · <b>~91bp</b> OVER BUND</span>
+      <span>VOL-REGIME SHARPE <b>0.82</b> <i class="up">▲ vs 0.74 STATIC</i></span>
+      <span>OAT–BUND 10Y <b>131.8bp</b> <i class="dn">▼ 42 FROM PEAK</i></span>
+      <span>ENTRY <b>~132</b> · TP <b>116 / 106</b> · STOP <b>142</b></span>
+      <span>R3NK GY · BASE <b>€47</b> · BEAR <b>€23</b> · SPOT <b>~€34</b></span>
+      <span>VMS INCREMENTAL MARGIN <b>~34%</b> <i class="up">▲ vs 20% AVG</i></span>
+      <span>RHM 3.375% 2031 · <b>~91bp</b> OVER BUND</span>
+      <span>VOL-REGIME SHARPE <b>0.82</b> <i class="up">▲ vs 0.74 STATIC</i></span>
+    </div>
+  </div>
+
+  <!-- Section rail -->
+  <aside class="rail mono" aria-hidden="true">
+    <div class="rail-bar"><div class="rail-fill" id="railFill"></div></div>
+    <div class="rail-label" id="railLabel">00 / INTRO</div>
+  </aside>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="hero" data-scene="terrain" data-label="00 / INTRO">
+      <div class="hero-inner">
+        <p class="kicker mono reveal">PORTFOLIO · LSE MATHS &amp; ECONOMICS · 2026</p>
+        <h1 class="hero-title">
+          <span class="line"><span class="word">Aaryan</span></span>
+          <span class="line"><span class="word italic">Siddiqi</span></span>
+        </h1>
+        <p class="hero-sub reveal">I build trade ideas from the data up: macro relative value, equity theses, and the models behind them. These are the ones I've pitched to student hedge funds.</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-solid magnetic" href="#oat"><span>See the pitches</span><span class="arrow">↓</span></a>
+          <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/aaryan-siddiqi-5689662a2/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="arrow">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-meta mono">
+        <div><span class="dim">BASED</span> London · Singapore</div>
+        <div><span class="dim">FOCUS</span> Macro · Rates · Equity L/S</div>
+        <div class="scroll-hint"><span class="dim">SCROLL</span> <span class="scroll-line"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ INTRO STRIP ============ -->
+    <section class="strip" data-scene="terrain" data-label="00 / INTRO">
+      <div class="strip-grid">
+        <div class="stat reveal"><span class="stat-num mono" data-count="3">0</span><span class="stat-label">fund pitches this term: macro, equity and credit</span></div>
+        <div class="stat reveal"><span class="stat-num mono" data-count="202">0</span><span class="stat-label">months of data behind my OAT–Bund fair-value model</span></div>
+        <div class="stat reveal"><span class="stat-num mono" data-count="0.82" data-decimals="2">0</span><span class="stat-label">Sharpe on my vol-regime allocation strategy (vs 0.74 static)</span></div>
+        <div class="stat reveal"><span class="stat-num mono"><span data-count="6">0</span><small>/69</small></span><span class="stat-label">AmplifyME M&amp;A simulation ranking</span></div>
+      </div>
+    </section>
+
+    <!-- ============ 01 · OAT–BUND ============ -->
+    <section id="oat" class="pitch" data-scene="spread" data-label="01 / MBP CAPITAL">
+      <div class="pitch-head panel">
+        <div class="card glass reveal">
+          <p class="kicker mono"><span class="tag">01</span> MBP CAPITAL · GLOBAL MACRO · DEC 2026</p>
+          <h2 class="pitch-title">Long France, short Germany. <em>The budget panic premium should fade.</em></h2>
+          <p class="lead">A relative-value trade in 10-year government bonds: long French OATs, short German Bunds. It makes money if the gap between their yields shrinks.</p>
+          <div class="kpis">
+            <div class="kpi"><span class="kpi-v mono">~132<small>bp</small></span><span class="kpi-l">Entry</span></div>
+            <div class="kpi"><span class="kpi-v mono">116 / 106</span><span class="kpi-l">Take profit, half at each</span></div>
+            <div class="kpi"><span class="kpi-v mono bad">142</span><span class="kpi-l">Stop</span></div>
+            <div class="kpi"><span class="kpi-v mono good">2.1:1</span><span class="kpi-l">Reward : risk</span></div>
+          </div>
+          <p class="hint mono">↳ The 3D chart is the real spread: 203 monthly ECB observations, Jan 2010 to Nov 2026.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="card glass reveal">
+          <p class="kicker mono">THE SITUATION</p>
+          <h3>France pays 132bp more than Germany, and about 31bp of that is political panic.</h3>
+          <p>The spread was ~75bp a year ago. It hit <b>174bp on 22 Oct</b>, the widest since the euro crisis. Four things pushed it out: ECB hikes to a 2.50% deposit rate, French GDP shrinking 0.1% in Q3, Fitch moving France to a negative outlook, and MPs rejecting the tax half of the 2027 budget <b>458–0</b>.</p>
+          <p>Bonds sold off far more than default insurance. French CDS is still 56% below its 2011 peak, but the spread got back to <b>96% of its peak</b>. If investors really feared default, CDS would have moved as much.</p>
+          <div class="mini-compare">
+            <div class="mc-row"><span class="mono">CDS vs 2011 peak</span><div class="mc-bar"><i style="--w:44%"></i></div><span class="mono">44%</span></div>
+            <div class="mc-row"><span class="mono">Spread vs 2011 peak</span><div class="mc-bar"><i class="hot" style="--w:96%"></i></div><span class="mono">96%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="card glass reveal">
+          <p class="kicker mono">THE MODEL</p>
+          <h3>Default risk and politics explain ~100bp. The rest is panic.</h3>
+          <p class="formula mono">fair spread = 15.6 + 0.43·CDS + 0.053·EPU + 22.5·post2024</p>
+          <p class="dim-p mono">OLS, Newey-West errors · n = 202 (Jan 2010–Oct 2026) · R² 0.75</p>
+          <div class="stack" role="img" aria-label="What the 131.8bp spread is made of: baseline 15.6, default risk 35.6, political uncertainty 26.7, 2024 election premium 22.5, panic premium 31.4">
+            <div class="stack-bar">
+              <span class="seg s1" style="--w:11.8%"></span>
+              <span class="seg s2" style="--w:27.0%"></span>
+              <span class="seg s3" style="--w:20.3%"></span>
+              <span class="seg s4" style="--w:17.1%"></span>
+              <span class="seg s5" style="--w:23.8%"></span>
+            </div>
+            <ul class="stack-legend mono">
+              <li><i class="s1"></i>Baseline <b>15.6</b></li>
+              <li><i class="s2"></i>Default risk (CDS) <b>35.6</b></li>
+              <li><i class="s3"></i>Policy uncertainty (EPU) <b>26.7</b></li>
+              <li><i class="s4"></i>2024 election premium <b>22.5</b></li>
+              <li class="hl"><i class="s5"></i>Panic premium: my bet <b>31.4</b></li>
+            </ul>
+          </div>
+          <div class="tri mono">
+            <div><b>2.6σ</b><span>gap today (Oct: 3.5σ)</span></div>
+            <div><b>2.5 mo</b><span>half-life of past gaps</span></div>
+            <div><b>−0.25</b><span>IC: wide gap → narrower next month</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="card glass reveal">
+          <p class="kicker mono">THE TRADE</p>
+          <h3>Two liquid futures, sized by DV01, with the panic premium as the only bet.</h3>
+          <div class="ladder mono">
+            <div class="rung bad"><span>STOP</span><b>142</b><em>z ≈ +3.5, the October extreme</em></div>
+            <div class="rung now"><span>ENTRY</span><b>~132</b><em>limit order</em></div>
+            <div class="rung good"><span>TP 1</span><b>116</b><em>half the gap closed (half-life)</em></div>
+            <div class="rung good"><span>TP 2</span><b>106</b><em>≈ model fair value</em></div>
+            <div class="rung"><span>TIME</span><b>Mar</b><em>out before the election campaign</em></div>
+          </div>
+          <table class="legs mono">
+            <thead><tr><th>Leg</th><th>Instrument</th><th>Size</th><th>DV01</th></tr></thead>
+            <tbody>
+              <tr><td class="good">Long</td><td>Euro-OAT Mar-27 (OATH7)</td><td>~12</td><td>€83</td></tr>
+              <tr><td class="bad">Short</td><td>Euro-Bund Mar-27 (RXH7)</td><td>~10</td><td>€97</td></tr>
+              <tr class="tot"><td>Net</td><td>Hedge ratio 0.85</td><td colspan="2">≈ €1,000 / bp</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="card glass reveal">
+          <p class="kicker mono">RISK &amp; REWARD</p>
+          <h3>Only one outcome really hurts, and the vote count says it's the least likely.</h3>
+          <div class="scen">
+            <div class="scen-row">
+              <div class="scen-p mono" style="--p:40%"><span>40%</span></div>
+              <div class="scen-t"><b>Budget passes, government survives</b><span class="mono">106–116bp · <em class="good">+16 to +26bp</em></span></div>
+            </div>
+            <div class="scen-row">
+              <div class="scen-p mono" style="--p:35%"><span>35%</span></div>
+              <div class="scen-t"><b>Late budget (stopgap law), passes Jan–Feb</b><span class="mono">120–135bp · <em>−3 to +12bp</em></span></div>
+            </div>
+            <div class="scen-row">
+              <div class="scen-p mono bad" style="--p:25%"><span>25%</span></div>
+              <div class="scen-t"><b>Government falls on censure</b><span class="mono">150–175bp · <em class="bad">stopped at −10bp, puts pay if it gaps</em></span></div>
+            </div>
+          </div>
+          <p>A censure needs <b>288 votes</b>. The left has 193, so it can't get there without RN, which is leaning to abstain. Kalshi, the vote count and the base rate (2 successful censures since 1958) all say ~25% or less.</p>
+          <div class="ev mono"><span>EXPECTED VALUE</span><b>≈ +7bp</b><span>≈ €7k at full size, after the put hedge</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 · RENK ============ -->
+    <section id="renk" class="pitch pitch-right" data-scene="gears" data-label="02 / BIG CAPITAL">
+      <div class="pitch-head panel">
+        <div class="card glass reveal">
+          <p class="kicker mono"><span class="tag">02</span> BIG CAPITAL · EQUITY LONG · R3NK GY · DEC 2026</p>
+          <h2 class="pitch-title">RENK Group. <em>Late, not broken.</em></h2>
+          <p class="lead">RENK makes the gearboxes that make tanks move. The market is treating <em>late</em> as if it meant <em>never</em>. Team pitch: I opened it and presented Thesis 2, on operating leverage.</p>
+          <div class="kpis">
+            <div class="kpi"><span class="kpi-v mono">~€34</span><span class="kpi-l">Share price (down ~⅓ YTD)</span></div>
+            <div class="kpi"><span class="kpi-v mono good">€47</span><span class="kpi-l">Our base case</span></div>
+            <div class="kpi"><span class="kpi-v mono bad">€23</span><span class="kpi-l">Bear case</span></div>
+            <div class="kpi"><span class="kpi-v mono">€7.6bn</span><span class="kpi-l">Record backlog</span></div>
+          </div>
+          <p class="hint mono">↳ The 3D model is a working planetary gear set: sun, planets and ring mesh as you scroll.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="card glass reveal">
+          <p class="kicker mono">THE BUSINESS</p>
+          <h3>Once RENK is designed into a vehicle, it's the only supplier for that vehicle's 30-year life.</h3>
+          <div class="facts">
+            <div><b class="mono" data-count="180000" data-sep="1">0</b><span>installed land units</span></div>
+            <div><b class="mono"><span data-count="75">0</span>%</b><span>presence in tracked military vehicles</span></div>
+            <div><b class="mono">3–4×</b><span>aftermarket revenue vs original price over a platform's life</span></div>
+            <div><b class="mono">~90%</b><span>defence by 2030, after the bearings sale</span></div>
+          </div>
+          <p>Leopard 2, Puma, K9, Bradley, AMPV, Lynx, Merkava: it earns on whichever vehicle a country buys. Revenue is up 2.5× since 2020 to €1.4bn, and EBIT has nearly quadrupled to €230m.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="card glass reveal">
+          <p class="kicker mono">WHY THE SHARES FELL</p>
+          <h3>Four worries took the P/E from 22× to ~13×.</h3>
+          <ol class="worries">
+            <li><b>Slow delivery.</b> A record backlog, but 9M revenue grew only 5.8%.</li>
+            <li><b>Most orders aren't locked in.</b> Only €2.9bn of the €7.6bn is firm.</li>
+            <li><b>Weak cash.</b> About €53m generated by September, and a Q3 miss.</li>
+            <li><b>Tank doubts.</b> Will countries stop buying tanks after rearmament, or switch to drones?</li>
+          </ol>
+          <div class="backlog" role="img" aria-label="Backlog of 7.6 billion euros: 2.9 fixed, 1.1 frame orders, 3.6 soft">
+            <div class="bl-bar">
+              <span class="bl fixed" style="--w:38.2%"><em class="mono">€2.9bn fixed</em></span>
+              <span class="bl frame" style="--w:14.5%"><em class="mono">€1.1bn</em></span>
+              <span class="bl soft" style="--w:47.3%"><em class="mono">€3.6bn soft</em></span>
+            </div>
+            <p class="dim-p mono">We underwrite only the fixed €2.9bn and treat the German uplift as an option.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="card glass reveal">
+          <p class="kicker mono">THESIS 1 · AFTERMARKET ANNUITY</p>
+          <h3>The fleet outlives the cycle.</h3>
+          <p>The market values RENK on the new-order cycle. The more valuable asset is the <b>installed base</b>: every vehicle already in service with RENK inside, now being used harder than at any time since the Cold War.</p>
+          <div class="growth">
+            <div class="g-col"><div class="g-bar" style="--h:38%"></div><span class="mono">€0.5bn</span><em>Aftermarket today</em></div>
+            <div class="g-arrow mono">→</div>
+            <div class="g-col"><div class="g-bar hot" style="--h:100%"><div class="g-range"></div></div><span class="mono">€1.0–1.3bn</span><em>2030, at 35–40% mix</em></div>
+          </div>
+          <p class="dim-p">Why it's mispriced: RENK reports the aftermarket share once a year, as one pie chart, with no margin and no fleet age. The share even fell to 36%, only because new build grew faster.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="card glass reveal mine">
+          <p class="kicker mono">THESIS 2 · OPERATING LEVERAGE <span class="tag tag-me">MY SECTION</span></p>
+          <h3>The capacity is shifts, not bricks.</h3>
+          <p>RENK's constraint isn't demand, it's output. Augsburg built <b>700+ transmissions in 2025 on one shift</b>. Its new modular line was designed for three. The target is <b>1,800+ a year</b> with no new buildings.</p>
+          <div class="util">
+            <div class="util-head mono"><span>UTILISATION PROXY</span><b id="utilVal">~40%</b></div>
+            <div class="util-track"><div class="util-fill" id="utilFill"></div><div class="util-marks"><i></i><i></i></div></div>
+            <div class="util-foot mono"><span>700 · 1 shift</span><span>1,800+ · 3 shifts</span></div>
+          </div>
+          <div class="tri mono">
+            <div><b>~34%</b><span>incremental VMS margin (9M26: +€71m revenue, +€25m EBIT)</span></div>
+            <div><b>20%</b><span>segment average the Street applies</span></div>
+            <div><b>~3%</b><span>capex/revenue from FY28, after the machinery push</span></div>
+          </div>
+          <div class="ebit">
+            <p class="mono ebit-title">ADJ. EBIT, OUR BASE CASE (€m)</p>
+            <div class="ebit-bars">
+              <div class="eb" style="--h:48%"><b class="mono">252</b><span class="mono">FY26E</span></div>
+              <div class="eb" style="--h:60%"><b class="mono">313</b><span class="mono">FY27E</span></div>
+              <div class="eb" style="--h:74%"><b class="mono">388</b><span class="mono">FY28E</span></div>
+              <div class="eb hot" style="--h:100%"><b class="mono">524</b><span class="mono">FY30E</span></div>
+            </div>
+          </div>
+          <p class="dim-p">The bear case (BofA) is building capacity into a peak. But if demand fades, RENK drops a shift instead of writing down a plant. Free cash flow then steps up from €77m (FY26E) to €316m (FY30E).</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="card glass reveal">
+          <p class="kicker mono">THESIS 3 · GERMANY</p>
+          <h3>German delays are a timing risk, not a thesis risk.</h3>
+          <p>RENK trades as a Rheinmetall proxy. But Germany is only <b>24% of revenue</b>, management's 2028 milestone is "mostly conversion of orders in backlog", and ~72% of the €11.5bn defence pipeline sits outside Europe and the Middle East.</p>
+          <div class="geo mono" role="img" aria-label="FY25 revenue by region: Asia-Pacific 29%, Americas 24%, Germany 24%, rest of EMEA 23%">
+            <div class="geo-row"><span>APAC</span><div><i style="--w:29%"></i></div><b>29%</b></div>
+            <div class="geo-row"><span>Americas</span><div><i style="--w:24%"></i></div><b>24%</b></div>
+            <div class="geo-row hl"><span>Germany</span><div><i style="--w:24%"></i></div><b>24%</b></div>
+            <div class="geo-row"><span>Rest of EMEA</span><div><i style="--w:23%"></i></div><b>23%</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="card glass reveal">
+          <p class="kicker mono">VALUATION &amp; CATALYSTS</p>
+          <h3>Buy, but for different reasons and with a lower target than the Street.</h3>
+          <div class="val" role="img" aria-label="Valuation range: bear 23, spot 34, base 47, Street average 56 to 58">
+            <div class="val-track">
+              <span class="val-pt bear" style="--x:5.2%"><b class="mono">€23</b><em>Bear</em></span>
+              <span class="val-pt spot" style="--x:24.1%"><b class="mono">~€34</b><em>Spot</em></span>
+              <span class="val-pt base" style="--x:46.6%"><b class="mono">€47</b><em>Base</em></span>
+              <span class="val-pt street" style="--x:63.8%"><b class="mono">€56–58</b><em>Street avg</em></span>
+              <span class="val-pt hi" style="--x:95.7%"><b class="mono">€75.5</b><em>Street high</em></span>
+            </div>
+          </div>
+          <p>About 10.7× FY27E EV/EBITDA and 17× FY27E adjusted EPS. Each extra turn of EV/EBITDA is worth ~€3.50 a share.</p>
+          <ul class="cats mono">
+            <li><span>3 MAR 27</span>FY26 results: first clean continuing-ops set</li>
+            <li><span>Q1 27</span>Bundestag approval of Arminius Boxer</li>
+            <li><span>FY27</span>Adj. EBIT above €300m, VMS margin 21–22%</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 · MORE ============ -->
+    <section id="more" class="more" data-scene="terrain2" data-label="03 / MORE WORK">
+      <div class="more-head">
+        <p class="kicker mono reveal"><span class="tag">03</span> MORE WORK</p>
+        <h2 class="reveal">Credit, models and systematic strategies.</h2>
+      </div>
+      <div class="tiles">
+        <article class="tile tilt reveal">
+          <div class="tile-glare"></div>
+          <p class="tile-k mono">VELES CAPITAL · CREDIT · NOV 2026</p>
+          <h3>Rheinmetall 3.375% 2031: long</h3>
+          <p>After Rheinmetall's Q3 guidance cut, the bond's spread over the matched Bund widened ~25bp to ~91bp, level with A-rated Thales. Part of the cash-flow miss was order timing, so the spread could narrow as cash conversion recovers.</p>
+          <div class="tile-foot mono"><span>~91bp</span><span>vs Thales · Safran · Airbus</span></div>
+        </article>
+        <article class="tile tilt reveal">
+          <div class="tile-glare"></div>
+          <p class="tile-k mono">NUS × TEMASEK STOCK PITCH · AUG 2026</p>
+          <h3>Vertiv (VRT): three-statement model</h3>
+          <p>I built the operating model for my team's thesis on the data-centre power and cooling build-out. The hard part was revenue recognition: setting and defending how fast a large backlog turns into revenue and cash.</p>
+          <div class="tile-foot mono"><span>3-statement</span><span>backlog → revenue → cash</span></div>
+        </article>
+        <article class="tile tilt reveal">
+          <div class="tile-glare"></div>
+          <p class="tile-k mono">FMAS FINANCIAL MARKETS · AUG 2026</p>
+          <h3>Volatility-regime allocation</h3>
+          <p>A systematic strategy that reweights SPY, TLT and GLD on the VIX/VIX3M term structure, stepping away from equities when the curve inverts. We defended it to a panel from Bloomberg, DBS and Dymon Asia.</p>
+          <div class="tile-foot mono"><span>Sharpe 0.82</span><span>vs 0.74 static · 15y backtest</span></div>
+        </article>
+        <article class="tile tilt reveal">
+          <div class="tile-glare"></div>
+          <p class="tile-k mono">ALSO</p>
+          <h3>Societies &amp; simulations</h3>
+          <ul class="also">
+            <li>MBP Capital Macro Bootcamp: rates, FX, credit, options</li>
+            <li>LSESU Trading Society, Derivatives Subcommittee</li>
+            <li>Hedge Fund Society (Macro) · M&amp;A Watch (FX Research)</li>
+            <li>AmplifyME: S&amp;T 20th of 111 · M&amp;A 6th of 69</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="contact" data-scene="terrain2" data-label="04 / CONTACT">
+      <p class="kicker mono reveal">FULL DECKS, MODELS AND CODE ON REQUEST</p>
+      <h2 class="contact-title reveal">Let's talk <em>markets.</em></h2>
+      <div class="hero-cta reveal">
+        <a class="btn btn-solid magnetic" href="https://www.linkedin.com/in/aaryan-siddiqi-5689662a2/" target="_blank" rel="noopener"><span>Message me on LinkedIn</span><span class="arrow">↗</span></a>
+      </div>
+      <footer class="foot mono">
+        <span>© 2026 Aaryan Siddiqi</span>
+        <span>Spread data: ECB. Pitch figures as presented, Dec 2026. Not investment advice.</span>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
