@@ -842,3 +842,22 @@ main { position: relative; z-index: 2; }
 .pos-src.warn { color: #ffd166 !important; }
 .book-foot { font-size: 11px; color: var(--muted); max-width: 900px; margin: 6px 0 0; line-height: 1.6; }
 .pos-note.warn { color: #ffd166 !important; }
+
+/* FMAS weights panel */
+.wp { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 6px; }
+.wp-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 10px; letter-spacing: 0.1em; color: var(--muted); }
+.wp-top b { color: var(--ink); font-weight: 500; }
+.wp-top b.bad { color: var(--bad); }
+.wp-bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 2px; }
+.wp-bar span { display: block; height: 100%; transition: width 0.6s; }
+.wp-keys { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--ink-2); }
+.wp-keys span { display: inline-flex; align-items: center; gap: 6px; }
+.wp-keys i { width: 8px; height: 8px; border-radius: 2px; }
+.wp-keys b { color: var(--ink); font-weight: 500; }
+.wp-hist p { margin: 6px 0 6px !important; font-size: 9px !important; letter-spacing: 0.1em; color: var(--muted) !important; }
+.wp-hist > div { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; height: 54px; align-items: end; }
+.wp-hist span { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; gap: 4px; }
+.wp-hist i { display: block; background: #7cf3ff; opacity: 0.75; border-radius: 2px 2px 0 0; min-height: 3px; }
+.wp-hist em { font-style: normal; font-size: 8px; color: var(--muted); text-align: center; white-space: nowrap; }
+.tile-link { color: var(--accent); text-decoration: none; white-space: nowrap; }
+.tile-link:hover { text-decoration: underline; }

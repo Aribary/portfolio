@@ -2,8 +2,8 @@ name: Update mock-book marks
 
 on:
   schedule:
-    # Weekdays at 18:47 UTC, after the European close.
-    - cron: '47 18 * * 1-5'
+    # Weekdays at 22:17 UTC, after both the European and US closes.
+    - cron: '17 22 * * 1-5'
   workflow_dispatch:
 
 permissions:

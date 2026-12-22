@@ -39,3 +39,39 @@ console.log('book engine: all checks passed');
 const early = runSpread(base, [['2026-12-03', 131.8]]);
 assert.equal(early.status, 'Awaiting marks'); assert.equal(early.last, null); assert.equal(early.pnl, 0);
 console.log('awaiting-marks case passed');
+
+// ---- FMAS strategy ----
+import { maxSharpe, matchRegime, runStrategy, weekEnds } from '../scripts/fmas.mjs';
+
+// Optimiser: one asset clearly dominates → all-in; two identical uncorrelated assets → split.
+let opt = maxSharpe({ mu: [0.1, 0.0, 0.0], cov: [[0.04, 0, 0], [0, 0.04, 0], [0, 0, 0.04]] });
+assert.deepEqual(opt.w, [1, 0, 0]);
+opt = maxSharpe({ mu: [0.1, 0.1, -0.05], cov: [[0.04, 0, 0], [0, 0.04, 0], [0, 0, 0.04]] });
+assert.deepEqual(opt.w, [0.5, 0.5, 0]);
+
+// Regime match: band first, widened to the nearest minObs when sparse.
+const fake = Array.from({ length: 100 }, (_, i) => ({ prevRatio: 0.7 + i * 0.01, r: {} }));
+assert.equal(matchRegime(fake, 1.0, { tolerance: 0.055, minObs: 5 }).length, 11);
+assert.equal(matchRegime(fake, 3.0, { tolerance: 0.05, minObs: 5 }).length, 5);
+
+// Week ends handle short weeks.
+assert.deepEqual(weekEnds(['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-28', '2026-12-29']), [2, 4]);
+
+// No lookahead: changing prices after a signal date must not change that date's weights.
+const mk = (n, bump) => Array.from({ length: n }, (_, i) => {
+  const d = new Date(Date.UTC(2020, 0, 6) + i * 864e5);
+  return { d, i };
+}).filter(({ d }) => d.getUTCDay() % 6 !== 0).map(({ d, i }) => ({
+  date: d.toISOString().slice(0, 10),
+  ratio: 0.8 + 0.2 * Math.sin(i / 7),
+  px: { SPY: 100 * Math.exp(0.0004 * i + 0.01 * Math.sin(i)), TLT: 100 * Math.exp(0.0001 * i + 0.005 * Math.cos(i / 3)), GLD: 100 * Math.exp(0.0002 * i + (bump && i > 300 ? 0.2 : 0) + 0.008 * Math.sin(i / 5)) },
+}));
+const a = runStrategy(mk(420, false), '2020-09-01');
+const b = runStrategy(mk(420, true), '2020-09-01');
+const cutoff = mk(420, false).find((_, i, arr) => i > 0 && arr[i].date && Date.parse(arr[i].date) >= Date.UTC(2020, 0, 6) + 300 * 864e5).date;
+for (const r of a.rebalances.filter((r) => r.signal < cutoff)) {
+  const other = b.rebalances.find((x) => x.signal === r.signal);
+  assert.deepEqual(other.weights, r.weights, 'weights before the change must not move: ' + r.signal);
+}
+assert.ok(a.points[0][1] < 100 && a.points[0][1] > 99.9, 'first trade pays costs');
+console.log('fmas strategy: all checks passed');

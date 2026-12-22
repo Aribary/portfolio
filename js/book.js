@@ -82,7 +82,7 @@ export function runSpread(pos, points) {
   };
 }
 
-/** Long (or short) equity: notional in € at the entry close. */
+/** Long (or short) equity or strategy NAV: notional in € at the entry level. */
 export function runEquity(pos, points) {
   const entryMark = pos.entry.level != null ? [pos.entry.date, pos.entry.level] : markOnOrAfter(points, pos.entry.date);
   if (!entryMark) return emptyResult(pos, 'Waiting for the first close');
@@ -100,7 +100,7 @@ export function runEquity(pos, points) {
     pnl: curve.length ? curve[curve.length - 1][1] : 0,
     open: 1,
     status: 'Open',
-    events: [{ date: entryMark[0], type: 'entry', level: entryLevel, text: `Bought at ${fmtLevel(pos, entryLevel)}` }],
+    events: [{ date: entryMark[0], type: 'entry', level: entryLevel, text: pos.kind === 'strategy' ? `Started at NAV ${fmtLevel(pos, entryLevel)}` : `Bought at ${fmtLevel(pos, entryLevel)}` }],
     curve,
     shares,
   };
@@ -114,7 +114,7 @@ function emptyResult(pos, status) {
 export function runBook(config, series) {
   const results = config.positions.map((pos) => {
     const pts = mergeMarks(series[pos.id]?.points || [], pos.marks || []);
-    const r = pos.kind === 'equity' ? runEquity(pos, pts) : runSpread(pos, pts);
+    const r = pos.kind === 'spread' ? runSpread(pos, pts) : runEquity(pos, pts);
     r.source = series[pos.id]?.source || (pos.marks?.length ? 'Manual marks' : '—');
     r.points = pts;
     return r;
@@ -147,6 +147,7 @@ export function mergeMarks(auto, manual) {
 
 export function fmtLevel(pos, v) {
   if (v == null) return '—';
+  if (pos.kind === 'strategy') return v.toFixed(2);
   return pos.kind === 'equity' ? `€${v.toFixed(2)}` : `${v.toFixed(1)}bp`;
 }
 const pct = (f) => `${Math.round(f * 100)}%`;

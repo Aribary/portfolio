@@ -2,7 +2,7 @@
 // Data: data/positions.json (rules, sizes, manual marks) + data/marks.json (daily marks, refreshed by a GitHub Action).
 import { runBook, fmtLevel } from './book.js';
 
-const COLORS = { oatbund: '#ff5a1f', renk: '#7cf3ff', rhm31: '#d6c8ff', total: '#ece9e2' };
+const COLORS = { oatbund: '#ff5a1f', renk: '#7cf3ff', fmas: '#ffd166', total: '#ece9e2' };
 const colorOf = (id, i) => COLORS[id] || ['#a3ff6b', '#ffd166', '#ff8fab'][i % 3];
 
 const eur = (v, signed = true) => {
@@ -30,7 +30,7 @@ export async function initBook() {
     ]);
     const book = runBook(config, marks.series || {});
     renderSummary(config, book, marks);
-    renderCards(config, book);
+    renderCards(config, book, marks.series || {});
     renderChart(config, book);
     renderTicker(book);
     document.getElementById('bookFoot').textContent =
@@ -59,7 +59,34 @@ function renderSummary(config, book, marks) {
     <div class="bs-cell"><span class="bs-l mono">AS OF</span><b class="mono">${lastDate ? fmtDate(lastDate) : '—'}</b><em>last close</em></div>`;
 }
 
+const KIND = { spread: 'MACRO RV', equity: 'EQUITY', strategy: 'SYSTEMATIC' };
+const ASSET_COL = { SPY: '#7cf3ff', TLT: '#d6c8ff', GLD: '#ffd166' };
+
+function weightsPanel(s) {
+  if (!s?.current?.weights) return '';
+  const w = s.current.weights;
+  const segs = Object.entries(w)
+    .map(([a, v]) => `<span style="width:${(v * 100).toFixed(1)}%;background:${ASSET_COL[a] || '#888'}" title="${a} ${(v * 100).toFixed(0)}%"></span>`)
+    .join('');
+  const keys = Object.entries(w)
+    .map(([a, v]) => `<span><i style="background:${ASSET_COL[a] || '#888'}"></i>${a} <b>${(v * 100).toFixed(0)}%</b></span>`)
+    .join('');
+  const ratio = s.current.ratio;
+  const regime = ratio >= 1 ? 'backwardation · stressed' : ratio >= 0.9 ? 'flat curve · cautious' : 'contango · calm';
+  const recent = (s.rebalances || []).slice(-6);
+  const spark = recent
+    .map(([d, r, spy]) => `<span title="${fmtDate(d)}: VIX/VIX3M ${r.toFixed(2)}, SPY ${(spy * 100).toFixed(0)}%"><i style="height:${Math.max(6, spy * 100)}%"></i><em>${fmtDate(d)}</em></span>`)
+    .join('');
+  return `<div class="wp">
+    <div class="wp-top mono"><span>HOLDINGS NOW</span><span>VIX/VIX3M <b class="${ratio >= 1 ? 'bad' : ''}">${ratio.toFixed(2)}</b> · ${regime}</span></div>
+    <div class="wp-bar">${segs}</div>
+    <div class="wp-keys mono">${keys}</div>
+    ${recent.length ? `<div class="wp-hist mono"><p>SPY WEIGHT AT THE LAST ${recent.length} REBALANCES</p><div>${spark}</div></div>` : ''}
+  </div>`;
+}
+
 function levelBar(pos, r) {
+  if (pos.kind === 'strategy') return '';
   const levels = pos.levels || [];
   const vals = [...levels.map((l) => l.level), r.entryLevel, r.last?.[1]].filter((v) => v != null);
   if (vals.length < 2) return '';
@@ -82,7 +109,7 @@ function levelBar(pos, r) {
   return `<div class="lb" aria-hidden="true"><div class="lb-track">${span}${marks}${cur}</div><div class="lb-dir mono"><span>${pos.kind === 'equity' ? 'lower' : 'wider'}</span><span>${pos.kind === 'equity' ? 'higher' : 'tighter'} →</span></div></div>`;
 }
 
-function renderCards(config, book) {
+function renderCards(config, book, series) {
   const grid = document.getElementById('bookGrid');
   grid.innerHTML = book.results
     .map((r, i) => {
@@ -91,32 +118,33 @@ function renderCards(config, book) {
       const changeTxt =
         r.last == null
           ? '—'
-          : pos.kind === 'equity'
+          : pos.kind !== 'spread'
             ? pctS(r.change)
             : `${r.change > 0 ? '+' : r.change < 0 ? '−' : ''}${Math.abs(r.change).toFixed(1)}bp`;
-      const changeTone = r.last == null ? '' : pos.kind === 'equity' ? tone(r.change * 1e4) : tone(-r.change * 10);
+      const changeTone = r.last == null ? '' : pos.kind !== 'spread' ? tone(r.change * 1e4) : tone(-r.change * 10);
       const held = r.last ? daysBetween(pos.entry.date, r.last[0]) : 0;
-      const stale = pos.source?.type === 'manual' && r.last && daysBetween(r.last[0], new Date().toISOString().slice(0, 10)) > 10;
+      const age = r.last ? daysBetween(r.last[0], new Date().toISOString().slice(0, 10)) : 0;
+      const stale = age > 6;
       const events = r.events.map((e) => `<li><span class="mono">${fmtDate(e.date)}</span>${esc(e.text)}</li>`).join('');
       return `
       <article class="pos glass reveal" style="--c:${col}">
         <header class="pos-h">
-          <p class="mono pos-k"><i></i>${esc(pos.fund)} · ${pos.kind === 'equity' ? 'EQUITY' : pos.fund === 'MBP Capital' ? 'MACRO RV' : 'CREDIT'}</p>
+          <p class="mono pos-k"><i></i>${esc(pos.fund)} · ${KIND[pos.kind] || ''}</p>
           <span class="pill mono ${r.status === 'Open' ? '' : 'alt'}">${esc(r.status)}</span>
         </header>
         <h3>${esc(pos.name)}${pos.ticker ? ` <small class="mono">${esc(pos.ticker)}</small>` : ''}</h3>
         <p class="pos-sum">${esc(pos.summary || '')}</p>
         <div class="pos-nums">
-          <div><span class="mono">ENTRY · ${fmtDate(pos.entry.date)}</span><b class="mono">${fmtLevel(pos, r.entryLevel)}</b></div>
+          <div><span class="mono">${pos.kind === 'strategy' ? 'START' : 'ENTRY'} · ${fmtDate(pos.entry.date)}</span><b class="mono">${fmtLevel(pos, r.entryLevel)}</b></div>
           <div><span class="mono">LAST${r.last ? ' · ' + fmtDate(r.last[0]) : ''}</span><b class="mono">${r.last ? fmtLevel(pos, r.last[1]) : '—'}</b></div>
           <div><span class="mono">MOVE</span><b class="mono ${changeTone}">${changeTxt}</b></div>
           <div><span class="mono">P&amp;L</span><b class="mono ${tone(r.pnl)}">${eur(r.pnl)}</b></div>
         </div>
-        ${levelBar(pos, r)}
+        ${levelBar(pos, r)}${pos.kind === 'strategy' ? weightsPanel(series[pos.id]) : ''}
         <ul class="pos-ev">${events}</ul>
         ${r.status === 'Awaiting marks' ? '<p class="pos-note mono warn">Waiting for the first daily mark on or after the entry date.</p>' : ''}
         <p class="pos-note mono">${esc(pos.sizeNote || '')}${r.riskToStop ? ` Risk to stop ${eur(r.riskToStop, false)}.` : ''} ${held ? `Held ${held} days.` : ''}</p>
-        <p class="pos-src mono ${stale ? 'warn' : ''}">${stale ? 'Manual mark is over 10 days old · ' : ''}Source: ${esc(r.source)}</p>
+        <p class="pos-src mono ${stale ? 'warn' : ''}">${stale ? `Last mark is ${age} days old · ` : ''}Source: ${esc(r.source)}</p>
       </article>`;
     })
     .join('');
