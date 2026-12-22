@@ -1,0 +1,68 @@
+{
+  "note": "Mock book: hypothetical positions sized as in each pitch. Edit entries, sizes and manual marks here. Educational purposes only, not investment advice.",
+  "capital": 100000,
+  "currency": "EUR",
+  "positions": [
+    {
+      "id": "oatbund",
+      "name": "Long OAT / short Bund 10y",
+      "fund": "MBP Capital",
+      "kind": "spread",
+      "direction": "tighten",
+      "summary": "Euro-OAT vs Euro-Bund futures, DV01-neutral. Profits if the France–Germany 10y spread narrows.",
+      "entry": { "date": "2026-12-10", "level": 132 },
+      "dv01": 1000,
+      "sizeNote": "Full size from entry: ≈ €1,000 per bp (12 OAT / 10 Bund). Put hedge not modelled.",
+      "takeProfits": [
+        { "level": 116, "fraction": 0.5 },
+        { "level": 106, "fraction": 0.5 }
+      ],
+      "stop": 142,
+      "timeStop": "2027-03-05",
+      "levels": [
+        { "label": "Stop", "level": 142, "tone": "bad" },
+        { "label": "Entry", "level": 132, "tone": "now" },
+        { "label": "TP1", "level": 116, "tone": "good" },
+        { "label": "TP2", "level": 106, "tone": "good" }
+      ],
+      "source": { "type": "stooq-spread", "long": "10fry.b", "short": "10dey.b", "label": "Stooq 10y benchmark yields, FR minus DE" },
+      "marks": [["2026-12-03", 131.8]]
+    },
+    {
+      "id": "renk",
+      "name": "RENK Group",
+      "ticker": "R3NK GY",
+      "fund": "BIG Capital",
+      "kind": "equity",
+      "direction": "long",
+      "summary": "Long the shares: late, not broken. Bought at the Xetra close on the entry date.",
+      "entry": { "date": "2026-12-10" },
+      "notional": 10000,
+      "sizeNote": "€10,000 of shares at the entry close.",
+      "levels": [
+        { "label": "Bear", "level": 23, "tone": "bad" },
+        { "label": "Base", "level": 47, "tone": "good" },
+        { "label": "Street avg", "level": 57, "tone": "ice" }
+      ],
+      "source": { "type": "yahoo", "symbol": "R3NK.DE", "label": "Yahoo Finance, Xetra daily close" },
+      "marks": []
+    },
+    {
+      "id": "rhm31",
+      "name": "Rheinmetall 3.375% 2031",
+      "fund": "Veles Capital",
+      "kind": "spread",
+      "direction": "tighten",
+      "summary": "Long the bond: spread over the matched Bund should narrow as cash conversion recovers.",
+      "entry": { "date": "2026-11-06", "level": 91 },
+      "dv01": 10.25,
+      "sizeNote": "€25,000 face × ~4.1 spread duration (estimate) ≈ €10 per bp.",
+      "levels": [
+        { "label": "Entry", "level": 91, "tone": "now" },
+        { "label": "Pre-cut", "level": 66, "tone": "good" }
+      ],
+      "source": { "type": "manual", "label": "Manual marks (indicative spread over matched Bund)" },
+      "marks": [["2026-11-06", 91]]
+    }
+  ]
+}

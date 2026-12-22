@@ -33,7 +33,8 @@
     <nav class="nav mono" aria-label="Sections">
       <a href="#oat" data-nav="oat"><span class="n">01 </span>MBP</a>
       <a href="#renk" data-nav="renk"><span class="n">02 </span>BIG</a>
-      <a href="#more" data-nav="more"><span class="n">03 </span>MORE</a>
+      <a href="#book" data-nav="book"><span class="n">03 </span>BOOK</a>
+      <a href="#more" data-nav="more"><span class="n">04 </span>MORE</a>
       <a href="#contact" data-nav="contact">CONTACT</a>
     </nav>
   </header>
@@ -43,16 +44,20 @@
     <div class="ticker-track">
       <span>OAT–BUND 10Y <b>131.8bp</b> <i class="dn">▼ 42 FROM PEAK</i></span>
       <span>ENTRY <b>~132</b> · TP <b>116 / 106</b> · STOP <b>142</b></span>
-      <span>R3NK GY · BASE <b>€47</b> · BEAR <b>€23</b> · SPOT <b>~€34</b></span>
+      <span>R3NK GY · BASE <b>€47</b> · BEAR <b>€23</b></span>
       <span>VMS INCREMENTAL MARGIN <b>~34%</b> <i class="up">▲ vs 20% AVG</i></span>
       <span>RHM 3.375% 2031 · <b>~91bp</b> OVER BUND</span>
       <span>VOL-REGIME SHARPE <b>0.82</b> <i class="up">▲ vs 0.74 STATIC</i></span>
+      <span>MOCK BOOK P&amp;L <b><i data-live="book">…</i></b></span>
+      <span class="disc-t">EDUCATIONAL PURPOSES ONLY · NOT INVESTMENT ADVICE</span>
       <span>OAT–BUND 10Y <b>131.8bp</b> <i class="dn">▼ 42 FROM PEAK</i></span>
       <span>ENTRY <b>~132</b> · TP <b>116 / 106</b> · STOP <b>142</b></span>
-      <span>R3NK GY · BASE <b>€47</b> · BEAR <b>€23</b> · SPOT <b>~€34</b></span>
+      <span>R3NK GY · BASE <b>€47</b> · BEAR <b>€23</b></span>
       <span>VMS INCREMENTAL MARGIN <b>~34%</b> <i class="up">▲ vs 20% AVG</i></span>
       <span>RHM 3.375% 2031 · <b>~91bp</b> OVER BUND</span>
       <span>VOL-REGIME SHARPE <b>0.82</b> <i class="up">▲ vs 0.74 STATIC</i></span>
+      <span>MOCK BOOK P&amp;L <b><i data-live="book">…</i></b></span>
+      <span class="disc-t">EDUCATIONAL PURPOSES ONLY · NOT INVESTMENT ADVICE</span>
     </div>
   </div>
 
@@ -80,6 +85,7 @@
       <div class="hero-meta mono">
         <div><span class="dim">BASED</span> London · Singapore</div>
         <div><span class="dim">FOCUS</span> Macro · Rates · Equity L/S</div>
+        <div class="disc-pill"><a href="#disclaimer">Educational purposes only · Not investment advice</a></div>
         <div class="scroll-hint"><span class="dim">SCROLL</span> <span class="scroll-line"></span></div>
       </div>
     </section>
@@ -331,10 +337,27 @@
       </div>
     </section>
 
-    <!-- ============ 03 · MORE ============ -->
-    <section id="more" class="more" data-scene="terrain2" data-label="03 / MORE WORK">
+    <!-- ============ 03 · MOCK BOOK ============ -->
+    <section id="book" class="book" data-scene="terrain2" data-label="03 / MOCK BOOK">
+      <div class="book-head">
+        <p class="kicker mono reveal"><span class="tag">03</span> MOCK BOOK · HYPOTHETICAL</p>
+        <h2 class="reveal">How the pitches are doing.</h2>
+        <p class="book-lead reveal">Each pitch run as a paper trade from the day I pitched it, on a mock €100,000 book. Sizing and exit rules are the ones in the pitch: the OAT–Bund trade takes profit at 116 and 106 and stops at 142 on its own. Marked every weekday from public end-of-day data.</p>
+        <p class="disc-inline mono reveal">Hypothetical results · no real money · educational purposes only · not investment advice</p>
+      </div>
+      <div class="book-summary glass reveal" id="bookSummary"><p class="book-err mono">Loading marks…</p></div>
+      <div class="book-chart glass reveal">
+        <div class="bc-head"><p class="mono">CUMULATIVE P&amp;L (€)</p><div class="bc-legend mono" id="bookLegend"></div></div>
+        <div class="bc-wrap"><svg id="bookChart" role="img" aria-label="Cumulative profit and loss of the mock book and each position over time"></svg><div class="bc-tip mono" id="bookTip"></div></div>
+      </div>
+      <div class="book-grid" id="bookGrid"></div>
+      <p class="book-foot mono" id="bookFoot"></p>
+    </section>
+
+    <!-- ============ 04 · MORE ============ -->
+    <section id="more" class="more" data-scene="terrain2" data-label="04 / MORE WORK">
       <div class="more-head">
-        <p class="kicker mono reveal"><span class="tag">03</span> MORE WORK</p>
+        <p class="kicker mono reveal"><span class="tag">04</span> MORE WORK</p>
         <h2 class="reveal">Credit, models and systematic strategies.</h2>
       </div>
       <div class="tiles">
@@ -374,19 +397,25 @@
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section id="contact" class="contact" data-scene="terrain2" data-label="04 / CONTACT">
+    <section id="contact" class="contact" data-scene="terrain2" data-label="05 / CONTACT">
       <p class="kicker mono reveal">FULL DECKS, MODELS AND CODE ON REQUEST</p>
       <h2 class="contact-title reveal">Let's talk <em>markets.</em></h2>
       <div class="hero-cta reveal">
         <a class="btn btn-solid magnetic" href="https://www.linkedin.com/in/aaryan-siddiqi-5689662a2/" target="_blank" rel="noopener"><span>Message me on LinkedIn</span><span class="arrow">↗</span></a>
       </div>
+      <aside id="disclaimer" class="disclaimer reveal" role="note" aria-label="Disclaimer">
+        <p class="mono disc-k">DISCLAIMER</p>
+        <p><b>For educational purposes only. Not investment advice.</b> Everything on this site is student research presented to university investment societies, shared to show my work. Nothing here is a recommendation, an offer or a solicitation to buy or sell any security, and it doesn't take anyone's circumstances into account.</p>
+        <p>The mock book is hypothetical. No real money is invested, the results are simulated from public end-of-day data, they leave out costs, carry and slippage, and they may contain errors or be out of date. Past or simulated performance is not a guide to future returns. Do your own research and speak to a qualified adviser before making any investment decision.</p>
+      </aside>
       <footer class="foot mono">
         <span>© 2026 Aaryan Siddiqi</span>
-        <span>Spread data: ECB. Pitch figures as presented, Dec 2026. Not investment advice.</span>
+        <span>Spread history: ECB. Mock-book marks: Yahoo Finance, Stooq, manual. Pitch figures as presented, Dec 2026.</span>
       </footer>
     </section>
   </main>
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/portfolio.js"></script>
 </body>
 </html>
