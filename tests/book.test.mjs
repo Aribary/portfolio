@@ -75,3 +75,18 @@ for (const r of a.rebalances.filter((r) => r.signal < cutoff)) {
 }
 assert.ok(a.points[0][1] < 100 && a.points[0][1] > 99.9, 'first trade pays costs');
 console.log('fmas strategy: all checks passed');
+
+// ---- Risk sizing ----
+import { sizeNotional } from '../js/book.js';
+// €10k at a bear case of 23 from 38: loss is 15/38 of notional → notional 25,333.
+let sz = sizeNotional({ sizing: { risk: 10000, downside: 23 } }, 38);
+assert.equal(Math.round(sz.notional), 25333);
+// €10k at a 25% drawdown → €40,000.
+sz = sizeNotional({ sizing: { risk: 10000, drawdown: 0.25 } }, 100);
+assert.equal(sz.notional, 40000);
+// Fixed notional still works.
+assert.equal(sizeNotional({ notional: 5000 }, 50).notional, 5000);
+// A risk-sized equity at its downside loses exactly the risk budget.
+const rs = runEquity({ id: 'x', kind: 'equity', direction: 'long', entry: { date: '2026-01-01' }, sizing: { risk: 10000, downside: 23 } }, [['2026-01-01', 38], ['2026-02-01', 23]]);
+assert.equal(Math.round(rs.pnl), -10000);
+console.log('risk sizing: all checks passed');

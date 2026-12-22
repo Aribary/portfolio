@@ -143,7 +143,7 @@ function renderCards(config, book, series) {
         ${levelBar(pos, r)}${pos.kind === 'strategy' ? weightsPanel(series[pos.id]) : ''}
         <ul class="pos-ev">${events}</ul>
         ${r.status === 'Awaiting marks' ? '<p class="pos-note mono warn">Waiting for the first daily mark on or after the entry date.</p>' : ''}
-        <p class="pos-note mono">${esc(pos.sizeNote || '')}${r.riskToStop ? ` Risk to stop ${eur(r.riskToStop, false)}.` : ''} ${held ? `Held ${held} days.` : ''}</p>
+        <p class="pos-note mono">${esc(pos.sizeNote || '')}${r.riskToStop ? ` Loses ${eur(r.riskToStop, false)} at ${esc(pos.sizing?.label || 'the stop')}.` : ''} ${held ? `Held ${held} days.` : ''}</p>
         <p class="pos-src mono ${stale ? 'warn' : ''}">${stale ? `Last mark is ${age} days old · ` : ''}Source: ${esc(r.source)}</p>
       </article>`;
     })

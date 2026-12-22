@@ -82,13 +82,26 @@ export function runSpread(pos, points) {
   };
 }
 
-/** Long (or short) equity or strategy NAV: notional in € at the entry level. */
+/**
+ * € notional for an equity or strategy position. Either fixed (`notional`) or
+ * risk-sized (`sizing`): big enough to lose `sizing.risk` at the pitch's own downside,
+ * given as a price (`downside`, e.g. a bear-case target) or a fractional loss (`drawdown`).
+ */
+export function sizeNotional(pos, entryLevel) {
+  const s = pos.sizing;
+  if (!s) return { notional: pos.notional, risk: null };
+  const loss = s.drawdown != null ? s.drawdown : Math.abs(entryLevel - s.downside) / entryLevel;
+  return { notional: s.risk / loss, risk: s.risk, loss };
+}
+
+/** Long (or short) equity or strategy NAV, sized by `sizeNotional`. */
 export function runEquity(pos, points) {
   const entryMark = pos.entry.level != null ? [pos.entry.date, pos.entry.level] : markOnOrAfter(points, pos.entry.date);
   if (!entryMark) return emptyResult(pos, 'Waiting for the first close');
   const entryLevel = entryMark[1];
   const sign = pos.direction === 'short' ? -1 : 1;
-  const shares = pos.notional / entryLevel;
+  const { notional, risk } = sizeNotional(pos, entryLevel);
+  const shares = notional / entryLevel;
   const after = fromEntry(points, pos.entry.date);
   const curve = after.map(([d, px]) => [d, sign * shares * (px - entryLevel)]);
   const last = after.length ? after[after.length - 1] : null;
@@ -103,6 +116,8 @@ export function runEquity(pos, points) {
     events: [{ date: entryMark[0], type: 'entry', level: entryLevel, text: pos.kind === 'strategy' ? `Started at NAV ${fmtLevel(pos, entryLevel)}` : `Bought at ${fmtLevel(pos, entryLevel)}` }],
     curve,
     shares,
+    notional,
+    riskToStop: risk,
   };
 }
 
