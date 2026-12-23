@@ -106,7 +106,8 @@ async function yahooCloses(symbol, startDate, { adjusted = false } = {}) {
     const sessionOver = !period || tradeDay !== periodDay || Date.now() / 1000 >= period.end;
     if (!sessionOver) {
       if (pts.length && pts.at(-1)[0] === tradeDay) pts.pop();
-    } else if (!adjusted && r.meta.regularMarketPrice != null && !pts.some((p) => p[0] === tradeDay)) {
+    } else if (r.meta.regularMarketPrice != null && !pts.some((p) => p[0] === tradeDay)) {
+      // Safe for total-return series too: on the newest day the adjusted close equals the close.
       pts.push([tradeDay, round(r.meta.regularMarketPrice, 3)]);
     }
   }

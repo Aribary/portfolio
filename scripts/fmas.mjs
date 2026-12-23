@@ -133,7 +133,7 @@ export function runStrategy(rows, startSignal, params = PARAMS) {
       hold = w.map((wk) => wk * navAfter);
       cash = 0;
     }
-    points.push([dates[t], round(cash + hold.reduce((a, b) => a + b, 0), 4)]);
+    points.push([dates[t], round(cash + hold.reduce((a, b) => a + b, 0), 2)]);
   }
   const nav = points.at(-1)[1];
   const current = Object.fromEntries(ASSETS.map((a, k) => [a, round(hold[k] / nav, 3)]));
