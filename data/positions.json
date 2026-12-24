@@ -14,8 +14,8 @@
         "date": "2026-12-10",
         "level": 132
       },
-      "dv01": 1000,
-      "sizeNote": "Full size from entry: ≈ €1,000 per bp (12 OAT / 10 Bund). Entry is the pitch's 132; marks are Euronext MTS 10y benchmarks, which can sit a few bp from the pitch's measure. Put hedge not modelled.",
+      "dv01": 100,
+      "sizeNote": "≈ €100 per bp, a tenth of the pitch's full size (12 OAT / 10 Bund ≈ €1,000 per bp), so a stop-out at 142 costs about €1,000. Entry is the pitch's 132; marks are Euronext MTS 10y benchmarks, which can sit a few bp from the pitch's measure. Put hedge not modelled.",
       "takeProfits": [
         {
           "level": 116,
@@ -72,7 +72,7 @@
       "entry": {
         "date": "2026-12-10"
       },
-      "sizeNote": "≈ €25,300 of shares at the entry close, sized to risk the same as the MBP trade.",
+      "sizeNote": "≈ €25,300 of shares at the entry close, sized to lose €10,000 at the pitch's bear case.",
       "levels": [
         {
           "label": "Bear",
@@ -114,7 +114,7 @@
         "date": "2026-08-03",
         "level": 100
       },
-      "sizeNote": "≈ €36,100 allocation, sized to risk the same as the MBP trade. USD returns applied as if FX-hedged. First signal Fri 31 Jul 2026, traded at the 3 Aug close. 4bp costs.",
+      "sizeNote": "≈ €36,100 allocation, sized to lose €10,000 in a repeat of the backtest's worst drawdown. USD returns applied as if FX-hedged. First signal Fri 31 Jul 2026, traded at the 3 Aug close. 4bp costs.",
       "source": {
         "type": "fmas",
         "startSignal": "2026-07-31",
@@ -127,6 +127,5 @@
         "label": "a repeat of its −27.7% backtest drawdown"
       }
     }
-  ],
-  "riskPerPosition": 10000
+  ]
 }
