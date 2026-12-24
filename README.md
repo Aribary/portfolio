@@ -5,10 +5,8 @@ A one-page, 3D portfolio showing the pitches I've made to student hedge funds.
 | Section | What it is | 3D scene |
 | --- | --- | --- |
 | Hero | Intro | An animated "market surface" made of stacked curves that ripple under the cursor |
-| 01 · MBP Capital | Long OAT / short Bund 10y relative-value trade | The real OAT–Bund spread, 203 monthly ECB observations (Jan 2010–Nov 2026), as 3D bars, with stop, entry, take-profit and fair-value levels as glowing planes |
-| 02 · BIG Capital | RENK Group (R3NK GY) equity long | A working planetary gear set. Teeth mesh exactly; it assembles as you scroll and speeds up as the utilisation meter goes from 1 shift to 3 |
-| 03 · Mock book | OAT–Bund, RENK and the FMAS VIX-regime strategy run as hypothetical paper trades, with P&L, status and a cumulative chart | Market surface (top view) |
-| 04 · More | FMAS vol-regime strategy write-up, societies | CSS 3D tilt cards |
+| 01 · Mock book | OAT–Bund, RENK and the FMAS VIX-regime strategy run as hypothetical paper trades, with P&L, status and a cumulative chart | Market surface (top view) |
+| 02 · Pitches | One card per pitch with its key numbers and links to the slides and memo, plus societies | CSS 3D tilt cards |
 
 ## Run it locally
 
@@ -55,7 +53,7 @@ Yahoo only serves the latest close for the MTS yields, so the OAT–Bund series 
 ```
 index.html              content and layout
 css/style.css           styles (dark terminal palette, glass cards, CSS charts)
-js/main.js              WebGL scenes, scroll choreography, bloom
+js/main.js              WebGL market-surface background, scroll choreography, bloom
 js/ui.js                loader, reveals, counters, magnetic buttons, tilt cards
 js/book.js              mock-book P&L engine (shared by the page and the tests)
 js/portfolio.js         mock-book rendering: summary, chart, position cards
@@ -64,15 +62,18 @@ data/marks.json         daily marks (written by scripts/update-marks.mjs)
 scripts/update-marks.mjs  fetches marks; run by .github/workflows/update-marks.yml
 scripts/fmas.mjs        FMAS VIX-regime strategy (weekly regime-matched max-Sharpe)
 tests/book.test.mjs     checks for the exit rules, the optimiser and no-lookahead
-js/spread-data.js       OAT–Bund 10y monthly spread from the ECB (FR minus DE, bp)
 vendor/three.bundle.js  three.js r187 + EffectComposer / UnrealBloomPass / RoomEnvironment,
                         bundled as one ES module (MIT, see vendor/THREE-LICENSE)
 ```
 
-## Updating the spread data
+## Linking slides and memos
 
-`js/spread-data.js` comes from the ECB Data Portal series `IRS.M.FR.L.L40.CI.0000.EUR.N.Z` and
-`IRS.M.DE.L.L40.CI.0000.EUR.N.Z` (monthly long-term interest rates). The spread is `(FR − DE) × 100`.
+Each pitch card in `index.html` (section `#pitches`) has a **Slides** and a **Memo** button. Set the button's `href` to one of:
+
+- a file in this repo: put the PDF in `docs/` and use `href="docs/oat-bund-slides.pdf"`
+- a share link, e.g. Google Drive → Share → *Anyone with the link* → copy link
+
+A button whose `href` is empty shows as "soon" and can't be clicked.
 
 ## Accessibility and performance
 

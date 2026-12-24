@@ -861,3 +861,24 @@ main { position: relative; z-index: 2; }
 .wp-hist em { font-style: normal; font-size: 8px; color: var(--muted); text-align: center; white-space: nowrap; }
 .tile-link { color: var(--accent); text-decoration: none; white-space: nowrap; }
 .tile-link:hover { text-decoration: underline; }
+
+/* Pitch library: key numbers and document links */
+.tiles .tile { display: flex; flex-direction: column; }
+.tile-nums { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; margin: 0 0 22px; }
+.tile-nums b { color: var(--ink); font-weight: 500; margin-left: 4px; }
+.docs { margin-top: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--line); }
+.doc {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px; border-radius: 999px;
+  border: 1px solid var(--line-2); color: var(--ink); text-decoration: none;
+  font: 500 13px var(--f-body); letter-spacing: 0.01em;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.doc:hover { border-color: var(--accent); background: rgba(255, 90, 31, 0.1); }
+.doc .arrow { color: var(--accent); }
+/* A button with no link yet: visible but inert. */
+.doc[href=""] { color: var(--muted); border-style: dashed; pointer-events: none; }
+.doc[href=""] .arrow { display: none; }
+.doc[href=""]::after { content: '· soon'; font: 10px var(--f-mono); letter-spacing: 0.08em; color: var(--muted); }
+.doc-book { margin-left: auto; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); text-decoration: none; }
+.doc-book:hover { color: var(--accent); }
