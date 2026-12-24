@@ -111,10 +111,9 @@
       "direction": "long",
       "summary": "The pitched strategy, run live: every Friday it reads VIX/VIX3M, finds past days at a similar point on the vol curve, and rebalances to their max-Sharpe mix.",
       "entry": {
-        "date": "2026-08-03",
-        "level": 100
+        "date": "2026-12-10"
       },
-      "sizeNote": "≈ €36,100 allocation, sized to lose €10,000 in a repeat of the backtest's worst drawdown. USD returns applied as if FX-hedged. First signal Fri 31 Jul 2026, traded at the 3 Aug close. 4bp costs.",
+      "sizeNote": "≈ €36,100 allocation, sized to lose €10,000 in a repeat of the backtest's worst drawdown. Bought into the running strategy at the 10 Dec close, the same day as the other two; the strategy itself has run since its first signal on 31 Jul. USD returns applied as if FX-hedged. 4bp costs on rebalances.",
       "source": {
         "type": "fmas",
         "startSignal": "2026-07-31",
