@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aaryan Siddiqi | Pitches &amp; Trade Ideas</title>
+  <meta name="claude:search" content="A dark portfolio website for a finance student, with an animated 3D market-surface background. It tracks the student's trade pitches as a live mock portfolio with P&amp;L charts and position cards, and lists each pitch with links to its slides and memo. Like a personal trading-desk site." />
+  <meta name="description" content="Aaryan Siddiqi, Mathematics &amp; Economics at LSE. Macro, equity and systematic pitches: OAT–Bund spread (MBP Capital), RENK Group (BIG Capital) and a VIX-regime allocation (FMAS), tracked in a mock portfolio." />
+  <meta name="theme-color" content="#060708" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060708'/><path d='M12 44 L24 30 L33 37 L52 18' stroke='%23ff5a1f' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- One fixed WebGL canvas sits behind the whole page; the scene changes as you scroll. -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="mono loader-label">LOADING MARKET DATA</span>
+      <span class="mono loader-count" id="loaderCount">000</span>
+    </div>
+  </div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <a href="#hero" class="brand mono"><span class="brand-dot"></span>A.SIDDIQI</a>
+    <nav class="nav mono" aria-label="Sections">
+      <a href="#book" data-nav="book"><span class="n">01 </span>BOOK</a>
+      <a href="#pitches" data-nav="pitches"><span class="n">02 </span>PITCHES</a>
+      <a href="#contact" data-nav="contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- Ticker tape -->
+  <div class="ticker mono" aria-hidden="true">
+    <div class="ticker-track">
+      <span>OAT–BUND 10Y <b>131.8bp</b> <i class="dn">▼ 42 FROM PEAK</i></span>
+      <span>ENTRY <b>~132</b> · TP <b>116 / 106</b> · STOP <b>142</b></span>
+      <span>R3NK GY · BASE <b>€47</b> · BEAR <b>€23</b></span>
+      <span>VMS INCREMENTAL MARGIN <b>~34%</b> <i class="up">▲ vs 20% AVG</i></span>
+      <span>VIX-REGIME SHARPE <b>0.82</b> <i class="up">▲ vs 0.74 PLAIN MVO</i></span>
+      <span>MOCK BOOK P&amp;L <b><i data-live="book">…</i></b></span>
+      <span class="disc-t">EDUCATIONAL PURPOSES ONLY · NOT INVESTMENT ADVICE</span>
+      <span>OAT–BUND 10Y <b>131.8bp</b> <i class="dn">▼ 42 FROM PEAK</i></span>
+      <span>ENTRY <b>~132</b> · TP <b>116 / 106</b> · STOP <b>142</b></span>
+      <span>R3NK GY · BASE <b>€47</b> · BEAR <b>€23</b></span>
+      <span>VMS INCREMENTAL MARGIN <b>~34%</b> <i class="up">▲ vs 20% AVG</i></span>
+      <span>VIX-REGIME SHARPE <b>0.82</b> <i class="up">▲ vs 0.74 PLAIN MVO</i></span>
+      <span>MOCK BOOK P&amp;L <b><i data-live="book">…</i></b></span>
+      <span class="disc-t">EDUCATIONAL PURPOSES ONLY · NOT INVESTMENT ADVICE</span>
+    </div>
+  </div>
+
+  <!-- Section rail -->
+  <aside class="rail mono" aria-hidden="true">
+    <div class="rail-bar"><div class="rail-fill" id="railFill"></div></div>
+    <div class="rail-label" id="railLabel">00 / INTRO</div>
+  </aside>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="hero" data-scene="terrain" data-label="00 / INTRO">
+      <div class="hero-inner">
+        <p class="kicker mono reveal">PORTFOLIO · LSE MATHS &amp; ECONOMICS · 2026</p>
+        <h1 class="hero-title">
+          <span class="line"><span class="word">Aaryan</span></span>
+          <span class="line"><span class="word italic">Siddiqi</span></span>
+        </h1>
+        <p class="hero-sub reveal">I build trade ideas from the data up: macro relative value, equity theses, and the models behind them. These are the ones I've pitched to student hedge funds.</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-solid magnetic" href="#book"><span>See how they're doing</span><span class="arrow">↓</span></a>
+          <a class="btn btn-ghost magnetic" href="#pitches"><span>Slides &amp; memos</span><span class="arrow">↓</span></a>
+          <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/aaryan-siddiqi-5689662a2/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="arrow">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-meta mono">
+        <div><span class="dim">BASED</span> London · Singapore</div>
+        <div><span class="dim">FOCUS</span> Macro · Rates · Equity L/S</div>
+        <div class="disc-pill"><a href="#disclaimer">Educational purposes only · Not investment advice</a></div>
+        <div class="scroll-hint"><span class="dim">SCROLL</span> <span class="scroll-line"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ INTRO STRIP ============ -->
+    <section class="strip" data-scene="terrain" data-label="00 / INTRO">
+      <div class="strip-grid">
+        <div class="stat reveal"><span class="stat-num mono" data-count="3">0</span><span class="stat-label">pitches, tracked live: macro, equity and systematic</span></div>
+        <div class="stat reveal"><span class="stat-num mono" data-count="202">0</span><span class="stat-label">months of data behind my OAT–Bund fair-value model</span></div>
+        <div class="stat reveal"><span class="stat-num mono" data-count="0.82" data-decimals="2">0</span><span class="stat-label">Sharpe on my VIX-regime allocation strategy (vs 0.74 plain MVO)</span></div>
+        <div class="stat reveal"><span class="stat-num mono"><span data-count="6">0</span><small>/69</small></span><span class="stat-label">AmplifyME M&amp;A simulation ranking</span></div>
+      </div>
+    </section>
+
+    <!-- ============ 01 · MOCK BOOK ============ -->
+    <section id="book" class="book" data-scene="terrain2" data-label="01 / MOCK BOOK">
+      <div class="book-head">
+        <p class="kicker mono reveal"><span class="tag">01</span> MOCK BOOK · HYPOTHETICAL</p>
+        <h2 class="reveal">How the pitches are doing.</h2>
+        <p class="book-lead reveal">Each pitch run as a paper trade from the day I pitched it, on a mock €100,000 book. Each position is sized to a fixed loss at its own pitched downside: €1,000 at the OAT–Bund stop, and €10,000 at the RENK bear case and the FMAS backtest drawdown. Exit rules are the ones in the pitch: the OAT–Bund trade takes profit at 116 and 106 and stops at 142 on its own, and the FMAS strategy rebalances itself every Friday on the VIX curve. Marked every weekday from public end-of-day data.</p>
+        <p class="disc-inline mono reveal">Hypothetical results · no real money · educational purposes only · not investment advice</p>
+      </div>
+      <div class="book-summary glass reveal" id="bookSummary"><p class="book-err mono">Loading marks…</p></div>
+      <div class="book-chart glass reveal">
+        <div class="bc-head"><p class="mono">CUMULATIVE P&amp;L (€)</p><div class="bc-legend mono" id="bookLegend"></div></div>
+        <div class="bc-wrap"><svg id="bookChart" role="img" aria-label="Cumulative profit and loss of the mock book and each position over time"></svg><div class="bc-tip mono" id="bookTip"></div></div>
+      </div>
+      <div class="book-grid" id="bookGrid"></div>
+      <p class="book-foot mono" id="bookFoot"></p>
+    </section>
+
+    <!-- ============ 02 · PITCHES ============ -->
+    <!--
+      To link your decks and memos, set the href on each "Slides" / "Memo" button below:
+      either a file in this repo (put the PDF in docs/, e.g. href="docs/oat-bund-slides.pdf")
+      or a share link (Google Drive: Share → "Anyone with the link"). A button with an
+      empty href shows as "coming soon" and can't be clicked.
+    -->
+    <section id="pitches" class="more" data-scene="terrain2" data-label="02 / PITCHES">
+      <div class="more-head">
+        <p class="kicker mono reveal"><span class="tag">02</span> PITCHES</p>
+        <h2 class="reveal">The pitches, in full.</h2>
+      </div>
+      <div class="tiles">
+        <article class="tile tilt reveal">
+          <div class="tile-glare"></div>
+          <p class="tile-k mono">MBP CAPITAL · GLOBAL MACRO · DEC 2026</p>
+          <h3>Long OAT / short Bund 10y</h3>
+          <p>A relative-value trade in 10-year government bonds: long French OATs, short German Bunds, DV01-neutral. The budget-panic premium in French yields should fade, so the gap should shrink.</p>
+          <div class="tile-nums mono"><span>Entry <b>~132bp</b></span><span>TP <b>116 / 106</b></span><span>Stop <b>142</b></span><span>R:R <b>2.1:1</b></span></div>
+          <div class="docs">
+            <a class="doc magnetic" href="docs/oat-bund-mbp-slides.pdf" target="_blank" rel="noopener"><span>Slides</span><span class="arrow">↗</span></a>
+            <a class="doc magnetic" href="" target="_blank" rel="noopener"><span>Memo</span><span class="arrow">↗</span></a>
+            <a class="doc-book mono" href="#book">In the book ↑</a>
+          </div>
+        </article>
+        <article class="tile tilt reveal">
+          <div class="tile-glare"></div>
+          <p class="tile-k mono">BIG CAPITAL · EQUITY LONG · R3NK GY · DEC 2026</p>
+          <h3>RENK Group: late, not broken</h3>
+          <p>RENK makes the gearboxes that move tanks, and once designed in it supplies a vehicle for its whole life. The market is treating <em>late</em> as if it meant <em>never</em>. Team pitch: I opened it and presented the operating-leverage thesis.</p>
+          <div class="tile-nums mono"><span>Base <b>€47</b></span><span>Bear <b>€23</b></span><span>Street <b>€56–58</b></span><span>Backlog <b>€7.6bn</b></span></div>
+          <div class="docs">
+            <a class="doc magnetic" href="" target="_blank" rel="noopener"><span>Slides</span><span class="arrow">↗</span></a>
+            <a class="doc magnetic" href="" target="_blank" rel="noopener"><span>Memo</span><span class="arrow">↗</span></a>
+            <a class="doc-book mono" href="#book">In the book ↑</a>
+          </div>
+        </article>
+        <article class="tile tilt reveal">
+          <div class="tile-glare"></div>
+          <p class="tile-k mono">FMAS × BLOOMBERG · DBS · DYMON ASIA · AUG 2026</p>
+          <h3>VIX-regime allocation</h3>
+          <p>A systematic SPY / TLT / GLD portfolio that rebalances every week on the VIX/VIX3M term structure: it finds past days at a similar point on the vol curve and holds their max-Sharpe mix, leaning into treasuries and gold as the curve flattens or inverts.</p>
+          <div class="tile-nums mono"><span>Sharpe <b>0.82</b></span><span>Plain MVO <b>0.74</b></span><span>Ann. return <b>7.7%</b></span><span>Max DD <b>−27.7%</b></span></div>
+          <div class="docs">
+            <a class="doc magnetic" href="" target="_blank" rel="noopener"><span>Slides</span><span class="arrow">↗</span></a>
+            <a class="doc magnetic" href="" target="_blank" rel="noopener"><span>Memo</span><span class="arrow">↗</span></a>
+            <a class="doc-book mono" href="#book">In the book ↑</a>
+          </div>
+        </article>
+        <article class="tile tilt reveal">
+          <div class="tile-glare"></div>
+          <p class="tile-k mono">ALSO</p>
+          <h3>Societies &amp; simulations</h3>
+          <ul class="also">
+            <li>MBP Capital Macro Bootcamp: rates, FX, credit, options</li>
+            <li>LSESU Trading Society, Derivatives Subcommittee</li>
+            <li>Hedge Fund Society (Macro) · M&amp;A Watch (FX Research)</li>
+            <li>AmplifyME: S&amp;T 20th of 111 · M&amp;A 6th of 69</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="contact" data-scene="terrain2" data-label="03 / CONTACT">
+      <p class="kicker mono reveal">FULL DECKS, MODELS AND CODE ON REQUEST</p>
+      <h2 class="contact-title reveal">Let's talk <em>markets.</em></h2>
+      <div class="hero-cta reveal">
+        <a class="btn btn-solid magnetic" href="https://www.linkedin.com/in/aaryan-siddiqi-5689662a2/" target="_blank" rel="noopener"><span>Message me on LinkedIn</span><span class="arrow">↗</span></a>
+      </div>
+      <aside id="disclaimer" class="disclaimer reveal" role="note" aria-label="Disclaimer">
+        <p class="mono disc-k">DISCLAIMER</p>
+        <p><b>For educational purposes only. Not investment advice.</b> Everything on this site is student research presented to university investment societies, shared to show my work. Nothing here is a recommendation, an offer or a solicitation to buy or sell any security, and it doesn't take anyone's circumstances into account.</p>
+        <p>The mock book is hypothetical. No real money is invested, the results are simulated from public end-of-day data, they leave out costs, carry and slippage, and they may contain errors or be out of date. Past or simulated performance is not a guide to future returns. Do your own research and speak to a qualified adviser before making any investment decision.</p>
+      </aside>
+      <footer class="foot mono">
+        <span>© 2026 Aaryan Siddiqi</span>
+        <span>Mock-book marks: Yahoo Finance and Euronext MTS. Pitch figures as presented, 2026.</span>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/portfolio.js"></script>
+</body>
+</html>
