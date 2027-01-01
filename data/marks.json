@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T02:50:20.185Z",
+ "updated": "2027-01-01T02:50:08.632Z",
  "series": {
   "oatbund": {
    "source": "Euronext MTS 10y benchmark yields via Yahoo Finance, OAT minus Bund",
@@ -40,7 +40,7 @@
   },
   "fmas": {
    "source": "Recomputed weekly from Yahoo Finance closes (SPY, TLT, GLD, ^VIX, ^VIX3M)",
-   "current": {"weights":{"SPY":0.629,"TLT":0.281,"GLD":0.089},"ratio":0.8797,"asOf":"2026-12-30"},
+   "current": {"weights":{"SPY":0.63,"TLT":0.279,"GLD":0.091},"ratio":0.8934,"asOf":"2026-12-31"},
    "rebalances": [
     ["2026-07-31",0.8407,0.48,0.29,0.23,4392],
     ["2026-08-07",0.7959,0.6,0.27,0.13,3662],
@@ -170,7 +170,8 @@
     ["2026-12-24",95.67],
     ["2026-12-28",95.35],
     ["2026-12-29",94.97],
-    ["2026-12-30",94.28]
+    ["2026-12-30",94.28],
+    ["2026-12-31",93.43]
    ]
   }
  }
