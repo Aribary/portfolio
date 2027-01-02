@@ -1,0 +1,130 @@
+{
+  "note": "Mock book: hypothetical positions sized as in each pitch. Edit entries and sizes here. Educational purposes only, not investment advice.",
+  "capital": 100000,
+  "currency": "EUR",
+  "positions": [
+    {
+      "id": "oatbund",
+      "name": "Long OAT / short Bund 10y",
+      "fund": "MBP Capital",
+      "kind": "spread",
+      "direction": "tighten",
+      "summary": "Euro-OAT vs Euro-Bund futures, DV01-neutral. Profits if the France–Germany 10y spread narrows.",
+      "entry": {
+        "date": "2026-12-10",
+        "level": 132
+      },
+      "dv01": 100,
+      "sizeNote": "≈ €100 per bp, a tenth of the pitch's full size (12 OAT / 10 Bund ≈ €1,000 per bp), so a stop-out at 142 costs about €1,000. Entry is the pitch's 132; marks are Euronext MTS 10y benchmarks, which can sit a few bp from the pitch's measure. Put hedge not modelled.",
+      "takeProfits": [
+        {
+          "level": 116,
+          "fraction": 0.5
+        },
+        {
+          "level": 106,
+          "fraction": 0.5
+        }
+      ],
+      "stop": 142,
+      "timeStop": "2027-03-05",
+      "levels": [
+        {
+          "label": "Stop",
+          "level": 142,
+          "tone": "bad"
+        },
+        {
+          "label": "Entry",
+          "level": 132,
+          "tone": "now"
+        },
+        {
+          "label": "TP1",
+          "level": 116,
+          "tone": "good"
+        },
+        {
+          "label": "TP2",
+          "level": 106,
+          "tone": "good"
+        }
+      ],
+      "source": {
+        "type": "yahoo-spread",
+        "long": "MFR10.AS",
+        "short": "MDE10.AS",
+        "label": "Euronext MTS 10y benchmark yields via Yahoo Finance, OAT minus Bund"
+      },
+      "marks": [],
+      "sizing": {
+        "label": "the 142 stop"
+      }
+    },
+    {
+      "id": "renk",
+      "name": "RENK Group",
+      "ticker": "R3NK GY",
+      "fund": "BIG Capital",
+      "kind": "equity",
+      "direction": "long",
+      "summary": "Long the shares: late, not broken. Bought at the Xetra close on the entry date.",
+      "entry": {
+        "date": "2026-12-10"
+      },
+      "sizeNote": "≈ €25,300 of shares at the entry close, sized to lose €10,000 at the pitch's bear case.",
+      "levels": [
+        {
+          "label": "Bear",
+          "level": 23,
+          "tone": "bad"
+        },
+        {
+          "label": "Base",
+          "level": 47,
+          "tone": "good"
+        },
+        {
+          "label": "Street avg",
+          "level": 57,
+          "tone": "ice"
+        }
+      ],
+      "source": {
+        "type": "yahoo",
+        "symbol": "R3NK.DE",
+        "label": "Yahoo Finance, Xetra daily close"
+      },
+      "marks": [],
+      "sizing": {
+        "risk": 10000,
+        "downside": 23,
+        "label": "the €23 bear case"
+      }
+    },
+    {
+      "id": "fmas",
+      "name": "VIX-regime allocation",
+      "ticker": "SPY · TLT · GLD",
+      "fund": "FMAS",
+      "kind": "strategy",
+      "direction": "long",
+      "summary": "The pitched strategy, run live: every Friday it reads VIX/VIX3M, finds past days at a similar point on the vol curve, and rebalances to their max-Sharpe mix.",
+      "entry": {
+        "date": "2026-12-10"
+      },
+      "sizeNote": "≈ €36,100 allocation, sized to lose €10,000 in a repeat of the backtest's worst drawdown. Bought into the running strategy at the 10 Dec close, the same day as the other two; the strategy itself has run since its first signal on 31 Jul. USD returns applied as if FX-hedged. 4bp costs on rebalances.",
+      "source": {
+        "type": "fmas",
+        "startSignal": "2026-07-31",
+        "label": "Recomputed weekly from Yahoo Finance closes (SPY, TLT, GLD, ^VIX, ^VIX3M)"
+      },
+      "marks": [],
+      "sizing": {
+        "risk": 10000,
+        "drawdown": 0.277,
+        "label": "a repeat of its −27.7% backtest drawdown"
+      }
+    }
+  ]
+}
